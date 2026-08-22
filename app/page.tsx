@@ -1,174 +1,184 @@
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import { Sprout, Brain, Database, CloudRain, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Sprout, Brain, BookOpen, ArrowRight, CheckCircle2, Sparkles, Clock, TrendingUp } from 'lucide-react';
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-agri-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
 
-      {/* Hero Section with Beautiful Glow & Animations */}
+      {/* Hero */}
       <section className="relative overflow-hidden py-24 lg:py-36">
-        <div className="absolute inset-0 bg-gradient-to-b from-agri-50/60 via-transparent to-transparent dark:from-agri-950/30 pointer-events-none -z-10" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-agri-500/10 dark:bg-agri-500/5 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-agri-50/70 via-transparent to-transparent dark:from-agri-950/30 pointer-events-none -z-10" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-agri-400/10 rounded-full blur-3xl -z-10" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto space-y-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-agri-100 dark:bg-agri-950/80 text-agri-700 dark:text-agri-300 text-xs font-bold uppercase tracking-wider shadow-sm border border-agri-200 dark:border-agri-800 animate-fade-in">
-              <Sprout className="w-4 h-4 text-agri-600 animate-bounce" /> CockroachDB × AWS Hackathon: Build with Agentic Memory
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-agri-100 dark:bg-agri-950/80 text-agri-700 dark:text-agri-300 text-xs font-bold uppercase tracking-wider border border-agri-200 dark:border-agri-800">
+              <Sprout className="w-4 h-4 animate-bounce" /> Your Farm Remembers — So You Make Better Decisions
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-foreground leading-[1.1]">
-              An intelligent agricultural agent that <span className="bg-gradient-to-r from-agri-600 to-emerald-500 bg-clip-text text-transparent">remembers, learns, and grows</span> with every farmer.
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08]">
+              Turn farming experiences into{' '}
+              <span className="bg-gradient-to-r from-agri-600 to-emerald-500 bg-clip-text text-transparent">
+                searchable memory
+              </span>
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Unlike normal chatbots, AgriMem AI stores long-term farm profile facts, historical pest issues, and semantic vector memories in CockroachDB, powered by Amazon Bedrock.
+              AgriMem AI captures your farming events, organizes them with AI, and lets you ask questions like:
+              <em className="text-agri-700 dark:text-agri-300"> "Have I had this problem before? What worked?"</em>
             </p>
 
-            <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
-              <Link
-                href="/signup"
-                prefetch={true}
-                className="group inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-gradient-to-r from-agri-600 to-emerald-600 text-white font-bold shadow-xl shadow-agri-600/25 hover:shadow-agri-600/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 gap-3 text-base"
-              >
-                Start Growing with AI <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+              <Link href="/signup"
+                className="group inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-gradient-to-r from-agri-600 to-emerald-600 text-white font-bold shadow-xl shadow-agri-600/25 hover:shadow-agri-600/40 hover:scale-[1.02] active:scale-[0.98] transition-all gap-3 text-base">
+                Start Recording Memories <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link
-                href="/chat"
-                prefetch={true}
-                className="inline-flex items-center justify-center px-8 py-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 font-bold hover:bg-slate-100 dark:hover:bg-slate-900/80 hover:border-agri-600/50 transition-all duration-300 text-base shadow-sm"
-              >
-                Try AI Chat Demo
+              <Link href="/login"
+                className="inline-flex items-center justify-center px-8 py-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-900 hover:border-agri-400 transition text-base">
+                Log In
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* How Agentic Memory Works */}
-      <section className="py-24 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/50 dark:from-slate-950/40 dark:via-background dark:to-slate-950/40 border-y border-slate-200/80 dark:border-slate-800/80 relative">
+      {/* Core Flow */}
+      <section className="py-20 bg-slate-50/60 dark:bg-slate-950/40 border-y border-slate-200/80 dark:border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">How Agentic Memory Works</h2>
-            <p className="text-slate-600 dark:text-slate-400 text-base">
-              Every chat, crop update, and pest report is embedded and indexed in CockroachDB for instant semantic retrieval.
-            </p>
+          <div className="text-center mb-14">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Capture → Organize → Remember → Retrieve → Learn</h2>
+            <p className="text-slate-500 mt-3 max-w-xl mx-auto">Every farming experience becomes structured memory that the AI can search and reason about.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="group bg-background p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-none hover:border-agri-500/50 transition-all duration-300 hover:-translate-y-1">
-              <div className="bg-gradient-to-br from-agri-100 to-emerald-200 dark:from-agri-950 dark:to-agri-900 p-4 rounded-2xl w-fit text-agri-600 mb-6 shadow-inner group-hover:scale-110 transition-transform">
-                <Database className="w-7 h-7" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: <BookOpen className="w-7 h-7" />,
+                title: '1. Record a Farm Event',
+                desc: 'Describe what happened — yellow leaves, a pest, poor growth. Include the crop, date, and location. Takes under a minute.',
+                color: 'from-agri-100 to-emerald-100 dark:from-agri-950 dark:to-agri-900',
+              },
+              {
+                icon: <Brain className="w-7 h-7" />,
+                title: '2. AI Organizes It',
+                desc: 'AgriMem AI categorizes the event, generates a summary, and creates searchable tags automatically.',
+                color: 'from-blue-100 to-indigo-100 dark:from-blue-950 dark:to-indigo-950',
+              },
+              {
+                icon: <Sparkles className="w-7 h-7" />,
+                title: '3. Ask & Retrieve',
+                desc: '"Have I seen this before?" — AI searches your actual records and answers based on what really happened on your farm.',
+                color: 'from-purple-100 to-pink-100 dark:from-purple-950 dark:to-pink-950',
+              },
+            ].map((step) => (
+              <div key={step.title} className="group bg-background p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md hover:border-agri-400 hover:shadow-lg transition hover:-translate-y-1">
+                <div className={`bg-gradient-to-br ${step.color} p-4 rounded-2xl w-fit text-agri-600 mb-6 shadow-inner group-hover:scale-105 transition-transform`}>
+                  {step.icon}
+                </div>
+                <h3 className="text-lg font-bold mb-3">{step.title}</h3>
+                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{step.desc}</p>
               </div>
-              <h3 className="text-xl font-bold mb-3">1. CockroachDB Vector Indexing</h3>
-              <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                Stores farmer profiles, conversations, and long-term memory embeddings with high-performance HNSW vector indices for lightning-fast semantic search.
-              </p>
-            </div>
-
-            <div className="group bg-background p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-none hover:border-agri-500/50 transition-all duration-300 hover:-translate-y-1">
-              <div className="bg-gradient-to-br from-agri-100 to-emerald-200 dark:from-agri-950 dark:to-agri-900 p-4 rounded-2xl w-fit text-agri-600 mb-6 shadow-inner group-hover:scale-110 transition-transform">
-                <Brain className="w-7 h-7" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">2. Semantic Memory Retrieval</h3>
-              <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                When you ask a question like "I'm seeing small insects on my tomato plants again", the system retrieves past pest and aphid issues from weeks or months ago.
-              </p>
-            </div>
-
-            <div className="group bg-background p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-none hover:border-agri-500/50 transition-all duration-300 hover:-translate-y-1">
-              <div className="bg-gradient-to-br from-agri-100 to-emerald-200 dark:from-agri-950 dark:to-agri-900 p-4 rounded-2xl w-fit text-agri-600 mb-6 shadow-inner group-hover:scale-110 transition-transform">
-                <CloudRain className="w-7 h-7" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">3. Amazon Bedrock Intelligence</h3>
-              <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                Combines your farmer profile and retrieved memories into context for Amazon Bedrock (Claude 3) to generate hyper-personalized agricultural advice.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Core Features */}
-      <section className="py-24">
+      {/* Demo Conversation */}
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
+            <div className="space-y-6">
+              <span className="text-xs font-bold uppercase tracking-wider text-agri-600 bg-agri-100 dark:bg-agri-950 px-3.5 py-1.5 rounded-full">
+                The Key Demo Moment
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                AI that says <em>"I remember what happened on your farm"</em>
+              </h2>
               <div className="space-y-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-agri-600 bg-agri-100 dark:bg-agri-950 px-3.5 py-1.5 rounded-full">
-                  Production-Grade Agentic Memory
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                  Designed for Farmers & Agricultural Entrepreneurs
-                </h2>
-              </div>
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="bg-agri-100 dark:bg-agri-950 p-2 rounded-xl text-agri-600 shrink-0 mt-1">
-                    <CheckCircle2 className="w-6 h-6" />
+                {[
+                  { icon: <CheckCircle2 className="w-5 h-5 text-agri-600" />, text: 'Searches YOUR recorded farm history, not the internet' },
+                  { icon: <CheckCircle2 className="w-5 h-5 text-agri-600" />, text: 'Tracks the full journey: Problem → Action → Outcome' },
+                  { icon: <CheckCircle2 className="w-5 h-5 text-agri-600" />, text: 'Identifies patterns across past events' },
+                  { icon: <CheckCircle2 className="w-5 h-5 text-agri-600" />, text: 'Clearly says when no relevant record exists' },
+                ].map((item) => (
+                  <div key={item.text} className="flex items-start gap-3">
+                    <div className="bg-agri-100 dark:bg-agri-950 p-1.5 rounded-lg shrink-0 mt-0.5">{item.icon}</div>
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.text}</p>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-base mb-1">Persistent Farmer Profile</h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Remembers your farm size, location, country, and main crops across all sessions automatically.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="bg-agri-100 dark:bg-agri-950 p-2 rounded-xl text-agri-600 shrink-0 mt-1">
-                    <CheckCircle2 className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-base mb-1">Full Memory Transparency & Control</h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">View, edit, and delete memories in your "My Memory" dashboard anytime with full ownership.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="bg-agri-100 dark:bg-agri-950 p-2 rounded-xl text-agri-600 shrink-0 mt-1">
-                    <CheckCircle2 className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-base mb-1">Secure Multi-Tenant Isolation</h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Every farmer's data and long-term memory embeddings are strictly isolated with enterprise-grade security.</p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 
+            {/* Chat demo card */}
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-agri-500/20 to-emerald-500/20 rounded-3xl blur-2xl -z-10" />
-              <div className="bg-background p-8 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 space-y-6">
-                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                    <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                  </div>
-                  <span className="text-xs text-slate-400 font-mono">AgriMem AI Semantic Memory Test</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-agri-400/20 to-emerald-400/20 rounded-3xl blur-2xl -z-10" />
+              <div className="bg-background rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
+                  <span className="text-xs text-slate-400 font-mono ml-2">Ask AgriMem AI</span>
                 </div>
-                <div className="space-y-4 text-sm">
-                  <div className="bg-slate-100 dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
-                    <p className="text-xs font-semibold text-slate-400 uppercase mb-1">Farmer (New Wording)</p>
-                    <p className="font-medium">"I'm seeing small insects on my tomato plants again."</p>
+                <div className="p-6 space-y-4 text-sm">
+                  <div className="bg-agri-600 text-white px-4 py-3 rounded-2xl rounded-tr-none ml-8">
+                    "What happened the last time my tomato leaves turned yellow?"
                   </div>
-                  <div className="bg-agri-50 dark:bg-agri-950/60 p-4 rounded-2xl border border-agri-200 dark:border-agri-800">
-                    <p className="text-xs font-semibold text-agri-600 uppercase mb-1">AgriMem AI (Retrieved Memory)</p>
-                    <p className="font-medium text-agri-900 dark:text-agri-200">"Based on your previous farming history, you mentioned that your tomatoes previously had an aphid infestation. The small insects you're seeing could potentially be related..."</p>
+                  <div className="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 rounded-2xl rounded-tl-none mr-8">
+                    <div className="flex items-center gap-1.5 text-agri-600 text-xs font-bold mb-2">
+                      <Sparkles className="w-3.5 h-3.5" /> AgriMem AI — from your farm records
+                    </div>
+                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                      I found a similar record from <strong>August 20, 2026</strong>. You recorded yellow leaves on your tomato plants. You applied fertilizer (NPK 20-10-10), and after 7 days you reported that the plants <strong>improved</strong>.
+                    </p>
+                  </div>
+                  <div className="px-4 py-2.5 rounded-xl bg-agri-50 dark:bg-agri-950/40 border border-agri-200 dark:border-agri-800 text-xs text-agri-600 font-medium flex items-center gap-1.5">
+                    <BookOpen className="w-3.5 h-3.5" /> Based on: Tomato Memory — August 20, 2026
                   </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Feature highlights */}
+      <section className="py-20 bg-gradient-to-b from-agri-600 to-agri-800 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Everything a farmer needs to remember</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { icon: '📋', label: 'Farm Memory Timeline', desc: 'Visual history of every event' },
+              { icon: '🤖', label: 'AI Auto-Categorization', desc: 'Organized the moment you save' },
+              { icon: '🔍', label: 'Semantic Search', desc: 'Find memories by meaning, not keywords' },
+              { icon: '📈', label: 'Pattern Recognition', desc: 'Learn from past outcomes' },
+            ].map((f) => (
+              <div key={f.label} className="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20">
+                <div className="text-3xl mb-3">{f.icon}</div>
+                <h4 className="font-bold text-sm mb-1">{f.label}</h4>
+                <p className="text-agri-200 text-xs">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+          <Link href="/signup"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-white text-agri-900 font-extrabold shadow-xl hover:bg-agri-50 transition text-base">
+            Get Started — It&apos;s Free <ArrowRight className="w-5 h-5" />
+          </Link>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="mt-auto border-t border-slate-200 dark:border-slate-800 py-10 bg-slate-50 dark:bg-slate-950/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-500">
-          <p>© 2026 AgriMem AI. Built for CockroachDB × AWS Hackathon.</p>
-          <div className="flex space-x-6 mt-4 sm:mt-0 font-medium">
-            <Link href="/chat" className="hover:text-agri-600 transition">AI Chat</Link>
-            <Link href="/memory" className="hover:text-agri-600 transition">Memory Dashboard</Link>
-            <Link href="/profile" className="hover:text-agri-600 transition">Profile</Link>
+      <footer className="border-t border-slate-200 dark:border-slate-800 py-8 bg-slate-50 dark:bg-slate-950/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-500 gap-4">
+          <div className="flex items-center gap-2">
+            <Sprout className="w-4 h-4 text-agri-600" />
+            <span>© 2026 AgriMem AI — Your farm remembers, so you can make better decisions.</span>
+          </div>
+          <div className="flex gap-6 font-medium">
+            <Link href="/dashboard" className="hover:text-agri-600 transition">Dashboard</Link>
+            <Link href="/memories" className="hover:text-agri-600 transition">Timeline</Link>
+            <Link href="/ask" className="hover:text-agri-600 transition">Ask AI</Link>
           </div>
         </div>
       </footer>
