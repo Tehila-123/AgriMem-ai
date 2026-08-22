@@ -32,7 +32,10 @@ export async function POST(request: Request) {
 
       // Create a minimal blank profile — user fills it in on the Profile page
       await query(
-        'INSERT INTO farmer_profiles (user_id, full_name) VALUES ($1, $2) ON CONFLICT (user_id) DO NOTHING',
+        `INSERT INTO farmer_profiles
+           (user_id, full_name, country, region, farm_size, main_crops, farming_experience, farming_goals)
+         VALUES ($1, $2, '', '', '', '{}', '', '')
+         ON CONFLICT (user_id) DO NOTHING`,
         [user.id, name]
       );
 
@@ -40,11 +43,12 @@ export async function POST(request: Request) {
 
       return NextResponse.json({ success: true, user: { id: user.id, name: user.name, email: user.email } });
     } catch (dbErr: any) {
-      console.error('Database execution error during signup:', dbErr);
-      return NextResponse.json({
-        error: 'Database connection error. Please ensure the schema.sql has been executed.',
-        details: dbErr.message
-      }, { status: 500 });
+      console.error('Database error during signup:', dbErr.message, dbErr.code);
+      // Return the real error so it can be debugged; mask connection string details
+      const msg = dbErr.message?.includes('ECONNREFUSED') || dbErr.message?.includes('ETIMEDOUT')
+        ? 'Cannot reach the database. Check your DATABASE_URL and network connection.'
+        : dbErr.message || 'Database error during signup';
+      return NextResponse.json({ error: msg }, { status: 500 });
     }
   } catch (error: any) {
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });

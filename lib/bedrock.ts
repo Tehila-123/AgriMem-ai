@@ -153,32 +153,57 @@ async function invokeViaGroq(messages: ChatMessage[], systemPrompt: string): Pro
 async function invokeViaGemini(messages: ChatMessage[], systemPrompt: string): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY;
 
+  // Try models in preference order — different accounts have different access
+  const pinnedModel = (process.env.GEMINI_MODEL ?? '').trim();
+  const modelsToTry = pinnedModel
+    ? [pinnedModel]
+    : [
+        'gemini-3.6-flash',
+        'gemini-2.5-flash',
+        'gemini-2.0-flash',
+        'gemini-flash-latest',
+      ];
+
   // Convert to Gemini's content format (no 'system' role — use system_instruction instead)
   const contents = messages.map((m) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: m.content }],
   }));
 
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents,
-        generationConfig: { maxOutputTokens: 1500, temperature: 0.7 },
-      }),
-    }
-  );
+  let lastError: Error | null = null;
 
-  if (!response.ok) {
-    const err = await response.text();
-    throw new Error(`Gemini API error ${response.status}: ${err}`);
+  for (const model of modelsToTry) {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          generationConfig: { maxOutputTokens: 1500, temperature: 0.7 },
+        }),
+      }
+    );
+
+    // Log and skip on client errors so we can see what's actually failing
+    if (!response.ok) {
+      const err = await response.text();
+      console.error(`Gemini model ${model} error ${response.status}:`, err);
+      // 401/403 = bad key — no point trying other models
+      if (response.status === 401 || response.status === 403) {
+        throw new Error(`Gemini API key rejected (${response.status}): ${err}`);
+      }
+      // 404/400 = model not available — try next
+      continue;
+    }
+
+    const data = await response.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+    if (text.trim()) return text;
   }
 
-  const data = await response.json();
-  return data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+  throw lastError ?? new Error('No Gemini model available for this API key.');
 }
 
 // ─── Main exported function ────────────────────────────────────────────────────
@@ -186,8 +211,8 @@ async function invokeViaGemini(messages: ChatMessage[], systemPrompt: string): P
 /**
  * invokeChat — tries AI providers in priority order:
  *  1. AWS Bedrock (if AWS_ACCESS_KEY_ID is set and not a placeholder)
- *  2. Groq / Llama 3.3 70B (if GROQ_API_KEY is set — free at console.groq.com)
- *  3. Google Gemini 2.0 Flash (if GEMINI_API_KEY is set — free at aistudio.google.com)
+ *  2. Google Gemini Flash (if GEMINI_API_KEY is set — free at aistudio.google.com)
+ *  3. Groq / Llama 3.3 70B (if GROQ_API_KEY is set — free at console.groq.com)
  *  4. Returns a clear setup message so the user knows what to do
  */
 export async function invokeChat(messages: ChatMessage[], systemPrompt: string): Promise<string> {
@@ -201,23 +226,23 @@ export async function invokeChat(messages: ChatMessage[], systemPrompt: string):
     }
   }
 
-  // 2. Groq (free — Llama 3.3 70B)
-  if (hasGroqKey()) {
-    try {
-      const result = await invokeViaGroq(messages, systemPrompt);
-      if (result.trim()) return result;
-    } catch (err) {
-      console.error('Groq failed, falling back:', err);
-    }
-  }
-
-  // 3. Google Gemini (free)
+  // 2. Google Gemini (free — primary provider where Groq is geo-blocked)
   if (hasGeminiKey()) {
     try {
       const result = await invokeViaGemini(messages, systemPrompt);
       if (result.trim()) return result;
     } catch (err) {
-      console.error('Gemini failed:', err);
+      console.error('Gemini failed, falling back:', err);
+    }
+  }
+
+  // 3. Groq (free — Llama 3.3 70B)
+  if (hasGroqKey()) {
+    try {
+      const result = await invokeViaGroq(messages, systemPrompt);
+      if (result.trim()) return result;
+    } catch (err) {
+      console.error('Groq failed:', err);
     }
   }
 
@@ -307,7 +332,7 @@ export async function generateEmbedding(text: string): Promise<number[]> {
   // 2. Google Gemini text-embedding-004 (free, 768 dims — padded to 1536)
   if (hasGeminiKey()) {
     try {
-      const response = await fetch(
+  const response = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=${process.env.GEMINI_API_KEY}`,
         {
           method: 'POST',
@@ -320,7 +345,10 @@ export async function generateEmbedding(text: string): Promise<number[]> {
         }
       );
 
-      if (response.ok) {
+      if (!response.ok) {
+        const errText = await response.text();
+        console.error(`Gemini embedding error ${response.status}:`, errText);
+      } else {
         const data = await response.json();
         const embedding: number[] = data.embedding?.values ?? [];
         if (embedding.length > 0) {

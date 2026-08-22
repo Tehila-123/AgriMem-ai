@@ -27,10 +27,11 @@ export async function POST(request: Request) {
 
       return NextResponse.json({ success: true, user: { id: user.id, name: user.name, email: user.email } });
     } catch (dbErr: any) {
-      return NextResponse.json({
-        error: 'CockroachDB connection error. Please make sure CockroachDB is running and schema.sql has been executed.',
-        details: dbErr.message
-      }, { status: 500 });
+      console.error('Database error during login:', dbErr.message, dbErr.code);
+      const msg = dbErr.message?.includes('ECONNREFUSED') || dbErr.message?.includes('ETIMEDOUT')
+        ? 'Cannot reach the database. Check your DATABASE_URL and network connection.'
+        : dbErr.message || 'Database error during login';
+      return NextResponse.json({ error: msg }, { status: 500 });
     }
   } catch (error: any) {
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });

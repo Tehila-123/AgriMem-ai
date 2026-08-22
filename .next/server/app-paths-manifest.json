@@ -1,0 +1,8 @@
+{
+  "/api/farm-memories/route": "app/api/farm-memories/route.js",
+  "/api/ask-agrimem/route": "app/api/ask-agrimem/route.js",
+  "/memories/page": "app/memories/page.js",
+  "/page": "app/page.js",
+  "/memories/[id]/page": "app/memories/[id]/page.js",
+  "/ask/page": "app/ask/page.js"
+}
