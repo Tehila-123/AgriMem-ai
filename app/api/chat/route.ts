@@ -86,15 +86,14 @@ export async function POST(request: Request) {
     const recentHistory = historyRes.rows.reverse().slice(0, -1);
 
     // 5. Build system prompt — instructs the AI how to behave
-    const systemPrompt = `You are AgriMem AI — a knowledgeable, friendly agricultural assistant with persistent memory powered by CockroachDB and Amazon Bedrock.
+    const systemPrompt = `You are AgriMem AI — a friendly farm assistant with memory of this farmer's history.
 
 RULES:
-- Answer every question directly and accurately, no matter what it is.
-- For general questions (greetings, math, definitions, coding, etc.) answer normally and helpfully.
-- For farm-related questions, use the farmer's profile and retrieved memories below to personalise your answer.
-- Only reference past memories when they actually appear in the context below — never invent history.
-- Be concise. Use bullet points or numbered lists when listing steps or options.
-- Never prefix your response with "AgriMem AI:" — just reply naturally.
+- Respond naturally to greetings and small talk. Keep it short and warm.
+- For farming questions: answer directly using the farmer's memories below, or give practical farming advice if no memory is relevant.
+- For non-farming, non-casual questions (e.g. coding, politics, math): say "I'm focused on farming — ask me anything about your crops or fields."
+- Maximum 3 sentences. No lists, tables, or headers unless the farmer asks.
+- Never show reasoning. Just answer.
 
 === FARMER CONTEXT ===
 ${agentContext}`;
@@ -107,8 +106,9 @@ ${agentContext}`;
       { role: 'user', content: message },
     ];
 
-    // 7. Call AI (tries Bedrock → Groq → Gemini in order)
-    const aiResponseText = await invokeChat(chatMessages, systemPrompt);
+    // 7. Call AI and strip <think> blocks from models like Qwen that expose reasoning
+    const rawResponse = await invokeChat(chatMessages, systemPrompt);
+    const aiResponseText = rawResponse.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
 
     // 8. Save AI response
     await query(

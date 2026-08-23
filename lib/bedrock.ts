@@ -73,14 +73,12 @@ async function invokeViaGroq(messages: ChatMessage[], systemPrompt: string): Pro
   const modelsToTry = pinnedModel
     ? [pinnedModel]
     : [
-        'llama-3.3-70b-versatile',
-        'llama-3.1-70b-versatile',
-        'llama3-70b-8192',
-        'llama3-8b-8192',
-        'mixtral-8x7b-32768',
-        'gemma2-9b-it',
-        'groq/compound',
         'qwen/qwen3.6-27b',
+        'openai/gpt-oss-120b',
+        'openai/gpt-oss-20b',
+        'groq/compound',
+        'groq/compound-mini',
+        'allam-2-7b',
       ];
 
   for (const model of modelsToTry) {
@@ -96,8 +94,8 @@ async function invokeViaGroq(messages: ChatMessage[], systemPrompt: string): Pro
           { role: 'system', content: systemPrompt },
           ...messages,
         ],
-        max_tokens: 1500,
-        temperature: 0.7,
+        max_tokens: 300,
+        temperature: 0.3,
       }),
     });
 
@@ -121,8 +119,8 @@ async function invokeViaGroq(messages: ChatMessage[], systemPrompt: string): Pro
             { role: 'system', content: systemPrompt.slice(0, 1000) }, // truncate system prompt too
             ...trimmedMessages,
           ],
-          max_tokens: 1500,
-          temperature: 0.7,
+          max_tokens: 300,
+          temperature: 0.3,
         }),
       });
       if (retryResponse.ok) {
@@ -173,11 +171,16 @@ async function invokeViaGemini(messages: ChatMessage[], systemPrompt: string): P
   let lastError: Error | null = null;
 
   for (const model of modelsToTry) {
+    // AQ. keys (new Auth key format) require x-goog-api-key header.
+    // AIza keys (legacy) work with ?key= query param too, but header works for both.
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey!,
+        },
         body: JSON.stringify({
           system_instruction: { parts: [{ text: systemPrompt }] },
           contents,
@@ -333,10 +336,13 @@ export async function generateEmbedding(text: string): Promise<number[]> {
   if (hasGeminiKey()) {
     try {
   const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=${process.env.GEMINI_API_KEY}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent`,
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': process.env.GEMINI_API_KEY!,
+          },
           body: JSON.stringify({
             model: 'models/text-embedding-004',
             content: { parts: [{ text }] },

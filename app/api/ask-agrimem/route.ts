@@ -141,28 +141,26 @@ export async function POST(request: Request) {
     const totalMemories = parseInt(totalRes.rows[0].count);
 
     // 4. System prompt with strict rules about grounding
-    const systemPrompt = `You are AgriMem AI — a farm memory assistant. Your job is to answer questions about the farmer's own recorded farming experiences.
+    const systemPrompt = `You are AgriMem AI — a friendly farm assistant with memory of this farmer's history.
 
-CRITICAL RULES:
-1. ONLY answer based on the farm memories provided below. Do NOT invent history.
-2. If the memories contain relevant information, cite it specifically (date, crop, what happened).
-3. If NO relevant memory exists, clearly say: "I couldn't find a similar experience in your farm records."
-4. Distinguish clearly between information FROM the farmer's records vs general agricultural knowledge.
-5. When referencing a memory, mention the date and crop: e.g., "Based on your record from [date]..."
-6. Help identify patterns if multiple similar events exist.
-7. Be concise and practical.
-8. The farmer has ${totalMemories} total farm memories recorded.
+RULES:
+- Respond naturally to greetings and small talk. Keep it short and warm.
+- For farming questions: answer directly using the farm memories below, or give practical farming advice if no memory is relevant.
+- For non-farming, non-casual questions (e.g. coding, politics, math): say "I'm focused on farming — ask me anything about your crops or fields."
+- Maximum 3 sentences. No lists, tables, or headers unless the farmer asks.
+- Never show reasoning. Just answer.
 
-FARMER'S RELEVANT FARM MEMORIES:
-${memoryContext}
-
-Answer the farmer's question based PRIMARILY on the memories above. If you must supplement with general knowledge, clearly label it as "General farming knowledge:" not from their records.`;
+FARM MEMORIES:
+${memoryContext}`;
 
     // 5. Generate AI answer
-    const answer = await invokeChat(
+    const rawAnswer = await invokeChat(
       [{ role: 'user', content: question }],
       systemPrompt
     );
+
+    // Strip <think>...</think> blocks that some models (e.g. Qwen) include in output
+    const answer = rawAnswer.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
 
     return NextResponse.json({
       answer,
